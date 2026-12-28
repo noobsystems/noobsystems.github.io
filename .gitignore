@@ -1,34 +1,19 @@
-# dependencies (bun install)
+# Dependencies
 node_modules
 
-# output
-out
-dist
-*.tgz
+# VitePress build output & cache
+docs/.vitepress/dist
+docs/.vitepress/cache
 
-# code coverage
-coverage
-*.lcov
-
-# logs
+# Logs
 logs
-_.log
-report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+*.log
 
-# dotenv environment variable files
+# Environment files
 .env
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*.local
 .env.local
 
-# caches
-.eslintcache
-.cache
-*.tsbuildinfo
-
-# IntelliJ based IDEs
+# IDE & OS
 .idea
-
-# Finder (MacOS) folder config
 .DS_Store

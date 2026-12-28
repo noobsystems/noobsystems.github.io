@@ -1,19 +1,13 @@
 {
   "name": "wiki",
-  "module": "index.ts",
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "bun check",
-    "dev": "vitepress dev",
-    "build": "vitepress build",
-    "preview": "vitepress preview"
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
-    "@types/bun": "latest",
     "vitepress": "^2.0.0-alpha.21"
-  },
-  "peerDependencies": {
-    "typescript": "^7"
   }
 }

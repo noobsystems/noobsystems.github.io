@@ -1,23 +1,29 @@
-# wiki
+# noobsystems wiki
 
-To install dependencies:
+Built with [VitePress](https://vitepress.dev/) in `/docs`.
+
+## Commands
+
+Install dependencies:
 
 ```bash
 bun install
 ```
 
-To run:
+Start local dev server:
 
 ```bash
-bun run index.ts
+bun run docs:dev
 ```
 
-To type check:
+Build for production:
 
 ```bash
-bun check
+bun run docs:build
 ```
 
-Run `bun fmt` to format the code.
+Preview production build:
 
-This project was created using `bun init` in bun v1.4.4. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+```bash
+bun run docs:preview
+```

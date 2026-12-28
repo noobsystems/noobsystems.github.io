@@ -1,0 +1,139 @@
+/**
+ * NoobSystems Wiki — Custom Theme Styling
+ * Matte, calm steel-blue palette inspired by the NoobSystems logo.
+ */
+
+:root {
+  /* Soft matte steel-blue brand palette (Light Mode) */
+  --vp-c-brand-1: #366ea1;
+  --vp-c-brand-2: #4882b6;
+  --vp-c-brand-3: #2a5a85;
+  --vp-c-brand-soft: rgba(54, 110, 161, 0.10);
+
+  /* Calm, low-glare surfaces (Light Mode) */
+  --vp-c-bg: #f9fbfd;
+  --vp-c-bg-alt: #f2f5f9;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f0f4f8;
+
+  --vp-c-divider: #e2e8f0;
+  --vp-c-border: #cbd5e1;
+
+  --vp-c-tip-1: var(--vp-c-brand-1);
+  --vp-c-tip-2: var(--vp-c-brand-2);
+  --vp-c-tip-3: var(--vp-c-brand-3);
+  --vp-c-tip-soft: var(--vp-c-brand-soft);
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #ffffff;
+  --vp-button-brand-active-bg: var(--vp-c-brand-3);
+}
+
+.dark {
+  /* Soft matte steel-blue brand palette (Dark Mode) */
+  --vp-c-brand-1: #7cb3e0;
+  --vp-c-brand-2: #5b97c9;
+  --vp-c-brand-3: #467ead;
+  --vp-c-brand-soft: rgba(124, 179, 224, 0.12);
+
+  /* Calm deep navy-slate surfaces (Dark Mode) */
+  --vp-c-bg: #11161d;
+  --vp-c-bg-alt: #0d1218;
+  --vp-c-bg-elv: #161d26;
+  --vp-c-bg-soft: #171f29;
+
+  --vp-c-divider: #222c38;
+  --vp-c-border: #2a3646;
+
+  --vp-c-text-1: #e4eaf2;
+  --vp-c-text-2: #9ba9bc;
+  --vp-c-text-3: #6e7d91;
+
+  --vp-button-brand-bg: var(--vp-c-brand-3);
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+}
+
+/* Polished images inside docs */
+.vp-doc img {
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc p[align='center'] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 1.25rem 0;
+}
+
+/* Clean script cards for the Overview page */
+.ns-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.ns-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-soft);
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ns-card:hover {
+  border-color: var(--vp-c-brand-2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.ns-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ns-card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.ns-card-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.ns-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+  margin: 0;
+}
+
+.ns-card-link {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--vp-c-brand-1);
+}
