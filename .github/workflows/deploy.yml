@@ -1,72 +1,78 @@
-# Sample workflow for building and deploying a VitePress site to GitHub Pages
-#
+
+# Build and deploy VitePress to GitHub Pages
+
 name: Deploy VitePress site to Pages
 
 on:
-  # Runs on pushes targeting the `main` branch. Change this to `master` if you're
-  # using the `master` branch as the default branch.
+  # Deploy on pushes to main
   push:
     branches: [main]
 
-  # Allows you to run this workflow manually from the Actions tab
+  # Allow manual deployment
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+# GitHub Pages permissions
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# Only one deployment at a time
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  # Build job
   build:
     runs-on: ubuntu-latest
+
     steps:
+      # Checkout repository
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          fetch-depth: 0 # Not needed if lastUpdated is not enabled
-      # - uses: pnpm/action-setup@v4 # Uncomment this block if you're using pnpm
-      #   with:
-      #     version: 9 # Not needed if you've set "packageManager" in package.json
-      - uses: oven-sh/setup-bun@v1 # Uncomment this if you're using Bun
-      - name: Setup Node
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: npm # or pnpm / yarn
+          fetch-depth: 0
+
+      # Install Bun
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      # Cache VitePress
       - name: Cache VitePress
         uses: actions/cache@v4
         with:
           path: .vitepress/cache
-          key: ${{ runner.os }}-vitepress-${{ hashFiles('/**', 'package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lockb') }}
+          key: ${{ runner.os }}-vitepress-${{ hashFiles('*.md', '**/*.md', '*.mdx', '**/*.mdx', '**/*.vue', '**/*.ts', '**/*.js', '.vitepress/**', 'public/**', 'package.json', 'bun.lock', 'bun.lockb') }}
           restore-keys: |
             ${{ runner.os }}-vitepress-
+
+      # Configure GitHub Pages
       - name: Setup Pages
         uses: actions/configure-pages@v4
+
+      # Install dependencies using Bun
       - name: Install dependencies
-        run: bun ci # or pnpm install / yarn install / bun install
+        run: bun ci
+
+      # Build VitePress from repository root
       - name: Build with VitePress
-        run: bun run build # or pnpm docs:build / yarn docs:build / bun run docs:build
+        run: bun run build
+
+      # Upload generated site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .vitepress/dist
 
-  # Deployment job
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     needs: build
     runs-on: ubuntu-latest
     name: Deploy
+
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
